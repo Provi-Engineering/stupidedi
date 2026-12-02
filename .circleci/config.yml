@@ -159,12 +159,12 @@ jobs:
           name: apt-get install sudo
           command: apt-get update && apt-get -y install sudo
       - snyk/scan: # Dependency Analysis
-          organization: commerce-UnfqhVNTrxXdR59o2koHNr
+          organization: $SNYK_ORG
           additional-arguments: --report --target-reference="$CIRCLE_BRANCH"
           severity-threshold: critical
           command: test
       - snyk/scan: # Static Code Analysis
-          organization: commerce-UnfqhVNTrxXdR59o2koHNr
+          organization: $SNYK_ORG
           additional-arguments: --target-reference="$CIRCLE_BRANCH"
           severity-threshold: medium
           # The orb also runs `snyk monitor` after each scan. The dependency
@@ -193,6 +193,7 @@ workflows:
       - snyk_scan:
           context:
             - snyk
+            - snyk-rex
             - slack
       - notify_master:
           requires: [test, snyk_scan]
